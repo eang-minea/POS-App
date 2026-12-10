@@ -1,7 +1,30 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 //public authentication routes
 
+Route::prefix('auth')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    // auth/register
+    Route::post('/login', [AuthController::class, 'login']);
+    // auth/login
+    Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+    // auth/forgot-password
+    Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+    // auth/reset-password
+});
+
+ // Protected routes (Sanctum Bearer token required)
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/auth/logout', [AuthController::class, 'logout']);
+    Route::get('/auth/me', [AuthController::class, 'me']);
+    Route::get('/profile', [ProfileController::class, 'show']);
+    Route::put('/profile', [ProfileController::class, 'update']);
+    Route::post('/profile/avatar', [ProfileController::class, 'uploadAvatar']);
+    Route::put('/profile/password', [ProfileController::class, 'changePassword']);
+});
