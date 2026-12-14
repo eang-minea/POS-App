@@ -16,7 +16,6 @@ class AuthController extends Controller
 {
     public function register(Request $request): JsonResponse
     {
-
         $validated = $request->validate([
             'full_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
@@ -31,7 +30,7 @@ class AuthController extends Controller
         $firstName = $parts[0];
         $lastName = $parts[1] ?? '';
 
-        $user = User::creat([
+        $user = User::create([
             'first_name' => $firstName,
             'last_name' => $lastName,
             'email' => $validated['email'],

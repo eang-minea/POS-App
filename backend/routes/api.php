@@ -8,14 +8,19 @@ use Illuminate\Support\Facades\Route;
 //public authentication routes
 
 Route::prefix('auth')->group(function () {
+
     Route::post('/register', [AuthController::class, 'register']);
     // auth/register
+
     Route::post('/login', [AuthController::class, 'login']);
     // auth/login
+
     Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
     // auth/forgot-password
+
     Route::post('/reset-password', [AuthController::class, 'resetPassword']);
     // auth/reset-password
+    
 });
 
  // Protected routes (Sanctum Bearer token required)
