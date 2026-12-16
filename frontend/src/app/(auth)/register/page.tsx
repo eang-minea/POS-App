@@ -39,6 +39,8 @@ export default function RegisterPage() {
           password_confirmation: passwordConfirmation,
         }),
       });
+      
+      console.log("Register response:", res);
 
       login(res.data.token, res.data.user);
       router.replace("/dashboard");

@@ -45,7 +45,7 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Registration successful',
-            'date' => [
+            'data' => [
                 'token' => $token,
                 'user' => $user,
             ],
