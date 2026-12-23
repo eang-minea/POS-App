@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -20,10 +21,10 @@ Route::prefix('auth')->group(function () {
 
     Route::post('/reset-password', [AuthController::class, 'resetPassword']);
     // auth/reset-password
-    
+
 });
 
- // Protected routes (Sanctum Bearer token required)
+// Protected routes (Sanctum Bearer token required)
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
@@ -32,4 +33,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::post('/profile/avatar', [ProfileController::class, 'uploadAvatar']);
     Route::put('/profile/password', [ProfileController::class, 'changePassword']);
+});
+
+
+Route::middleware(['auth:sanctum', 'role:admin,manager'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index']);
 });
