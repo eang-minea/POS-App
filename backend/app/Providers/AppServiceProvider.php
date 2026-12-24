@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,5 +26,9 @@ class AppServiceProvider extends ServiceProvider
 
             return "{$frontendUrl}/reset-password?token={$token}&email=" . urlencode($notifiable->getEmailForPasswordReset());
         });
+
+        // $token = Password::createToken($user);
+        // $frontendUrl = rtrim(env('FRONTEND_URL', 'http://localhost:3000'), '/');
+        // $setupUrl = "{$frontendUrl}/reset-password?token={$token}&email=" . urlencode($user->email);
     }
 }
